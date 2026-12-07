@@ -1,0 +1,75 @@
+# Pannello del blog di La Mole Transfer (Sveltia CMS).
+# Gli articoli vengono salvati nel repository GitHub, con la cronologia di ogni modifica.
+backend:
+  name: github
+  repo: axelmarzano92-dotcom/ncclamoletransfer
+  branch: main
+  # Quando sarà pronto il servizio di accesso su Cloudflare, aggiungere qui:
+  # base_url: https://<indirizzo-del-servizio>.workers.dev
+  commit_messages:
+    create: "Nuovo articolo: {{slug}}"
+    update: "Modifica articolo: {{slug}}"
+    delete: "Articolo cancellato: {{slug}}"
+    uploadMedia: "Foto caricata: {{path}}"
+    deleteMedia: "Foto cancellata: {{path}}"
+
+site_url: https://www.ncclamoletransfer.com
+display_url: https://www.ncclamoletransfer.com
+logo_url: /assets/logo.jpg
+
+media_folder: site/uploads
+public_folder: /uploads
+
+i18n:
+  structure: single_file
+  locales: [it, en, fr, de, es]
+  default_locale: it
+  initial_locales: default
+
+collections:
+  - name: articoli
+    label: Articoli del blog
+    label_singular: Articolo
+    description: Scrivi l'articolo in italiano. Le altre lingue sono facoltative; se le lasci vuote, il sito mostra la versione italiana.
+    folder: content/blog
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{title}}"
+    summary: "{{title}} · {{date}}"
+    sortable_fields: [date, title]
+    i18n: true
+    preview_path: "blog/{{slug}}/"
+    fields:
+      - label: Titolo
+        name: title
+        widget: string
+        i18n: true
+        required: [it]
+      - label: Data
+        name: date
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+        default: "{{now}}"
+        i18n: duplicate
+      - label: Pubblicato sul sito
+        name: published
+        widget: boolean
+        default: true
+        hint: Togli la spunta per tenerlo come bozza (non visibile sul sito).
+        i18n: duplicate
+      - label: Foto di copertina
+        name: cover
+        widget: image
+        required: false
+        hint: JPG, PNG o WEBP. Va bene anche una foto fatta col telefono.
+        i18n: duplicate
+      - label: Testo
+        name: body
+        widget: markdown
+        i18n: true
+        required: [it]
+        hint: Usa i pulsanti per grassetto, titoli, elenchi, link e foto.

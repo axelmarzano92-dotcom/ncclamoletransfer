@@ -1,0 +1,50 @@
+{
+ "it": {
+  "blog_read": "Leggi l'articolo",
+  "blog_empty": "Presto qui i primi articoli.",
+  "blog_only_it": "Questo articolo è disponibile in italiano.",
+  "blog_meta_desc": "Il blog di La Mole Transfer: notizie, consigli di viaggio e novità sui transfer NCC da Torino.",
+  "nav_home": "Home",
+  "blog_nav": "Blog"
+ },
+ "en": {
+  "blog_read": "Read the article",
+  "blog_empty": "The first articles are coming soon.",
+  "blog_only_it": "This article is available in Italian.",
+  "blog_meta_desc": "The La Mole Transfer blog: news, travel tips and updates on private chauffeur transfers from Turin.",
+  "nav_home": "Home",
+  "blog_nav": "Blog"
+ },
+ "fr": {
+  "blog_read": "Lire l'article",
+  "blog_empty": "Les premiers articles arrivent bientôt.",
+  "blog_only_it": "Cet article est disponible en italien.",
+  "blog_meta_desc": "Le blog de La Mole Transfer : actualités, conseils de voyage et nouveautés sur les transferts avec chauffeur depuis Turin.",
+  "nav_home": "Accueil",
+  "blog_nav": "Blog"
+ },
+ "de": {
+  "blog_read": "Artikel lesen",
+  "blog_empty": "Die ersten Artikel folgen in Kürze.",
+  "blog_only_it": "Dieser Artikel ist auf Italienisch verfügbar.",
+  "blog_meta_desc": "Der Blog von La Mole Transfer: Neuigkeiten, Reisetipps und Aktuelles zu Chauffeur-Transfers ab Turin.",
+  "nav_home": "Startseite",
+  "blog_nav": "Blog"
+ },
+ "es": {
+  "blog_read": "Leer el artículo",
+  "blog_empty": "Muy pronto, los primeros artículos.",
+  "blog_only_it": "Este artículo está disponible en italiano.",
+  "blog_meta_desc": "El blog de La Mole Transfer: noticias, consejos de viaje y novedades sobre traslados con conductor desde Turín.",
+  "nav_home": "Inicio",
+  "blog_nav": "Blog"
+ },
+ "_domain": "https://www.ncclamoletransfer.com",
+ "_langs": [
+  "it",
+  "en",
+  "fr",
+  "de",
+  "es"
+ ]
+}
