@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/style.css?v=202612080449">
+<link rel="stylesheet" href="assets/style.css?v=202612080501">
 </head>
 <body>
 <header class="top">
@@ -113,13 +113,18 @@
   var da = pf.querySelector('input[name="Data andata"]'), oa = pf.querySelector('input[name="Ora partenza"]');
   var dr = pf.querySelector('input[name="Data ritorno"]'), or_ = pf.querySelector('input[name="Ora ritorno"]');
   var t0 = new Date(), oggi = t0.getFullYear() + '-' + ('0' + (t0.getMonth() + 1)).slice(-2) + '-' + ('0' + t0.getDate()).slice(-2);
-  da.min = oggi; dr.min = oggi;
+  var maxY = (t0.getFullYear() + 3) + '-12-31';
+  // min e max limitano l'anno a 4 cifre; il min del ritorno si aggiorna solo quando si lascia il campo andata,
+  // mai mentre si scrive nel campo del ritorno (altrimenti il browser azzera l'anno a ogni cifra)
+  da.min = oggi; da.max = maxY; dr.min = oggi; dr.max = maxY;
+  function syncMin() { var m = da.value || oggi; if (dr.min !== m) dr.min = m; }
   function checkDate() {
-    dr.min = da.value || oggi;
     var bad = dr.value && da.value && (dr.value < da.value || (dr.value === da.value && or_.value && oa.value && or_.value <= oa.value));
     dr.setCustomValidity(bad ? pf.dataset.ret : '');
   }
-  [da, oa, dr, or_].forEach(function (i) { i.addEventListener('change', checkDate); i.addEventListener('input', checkDate); });
+  da.addEventListener('blur', syncMin);
+  [da, oa, dr, or_].forEach(function (i) { i.addEventListener('blur', checkDate); });
+  pf.querySelector('button[type=submit]').addEventListener('click', function () { syncMin(); checkDate(); });
   var qs = new URLSearchParams(location.search);
   if (qs.get('da')) document.querySelector('input[name="Partenza"]').value = qs.get('da');
   if (qs.get('a')) document.querySelector('input[name="Destinazione"]').value = qs.get('a');
@@ -132,7 +137,7 @@
   });
 })();
 </script>
-<script src="assets/mail.js?v=202612080449"></script><script>inviaModulo(document.getElementById('pf'), 'preventivo', {"service": "service_zu9l4wh", "template": "template_e0c0dsj", "key": "rlmDw8o06_fpiPclH", "lang": "Italiano", "sending": "Invio in corso…", "ok": "Grazie! La tua richiesta è stata inviata: ti risponderemo al più presto.", "err": "Invio non riuscito. Riprova oppure scrivici su WhatsApp:", "wa": "https://wa.me/393522744890"});</script>
+<script src="assets/mail.js?v=202612080501"></script><script>inviaModulo(document.getElementById('pf'), 'preventivo', {"service": "service_zu9l4wh", "template": "template_e0c0dsj", "key": "rlmDw8o06_fpiPclH", "lang": "Italiano", "sending": "Invio in corso…", "ok": "Grazie! La tua richiesta è stata inviata: ti risponderemo al più presto.", "err": "Invio non riuscito. Riprova oppure scrivici su WhatsApp:", "wa": "https://wa.me/393522744890"});</script>
 </main>
 <footer class="ft">
   <div class="ft-in">
@@ -157,6 +162,6 @@
 </footer>
 <a class="wa-fab" href="https://wa.me/393522744890?text=Buongiorno%2C%20vorrei%20informazioni%20su%20un%20transfer" aria-label="Scrivici su WhatsApp"><span class="wa-bubble">Chatta con noi</span><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.5 8.5 0 1 1 21 11.5z"/></svg></b></a>
 <button class="to-top" aria-label="Torna su" onclick="window.scrollTo({top:0,behavior:'smooth'})">&uarr;</button>
-<script src="assets/site.js?v=202612080449" defer></script>
+<script src="assets/site.js?v=202612080501" defer></script>
 </body>
 </html>
