@@ -115,7 +115,7 @@
     f.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var btn = f.querySelector('button[type=submit]'), label = btn.textContent, d = {};
-      new FormData(f).forEach(function (v, k) { if (k !== 'Consenso' && v !== '') d[k] = v; });
+      new FormData(f).forEach(function (v, k) { v = typeof v === 'string' ? v.trim() : v; if (k !== 'Consenso' && v !== '') d[k] = v; });
       var nome = d['Nome e cognome'] || d['Nome'] || '';
       var oggetto = (tipo === 'preventivo' ? 'Richiesta preventivo' : 'Messaggio dal sito') + ' – ' + nome +
         (d['Partenza'] ? ' (' + d['Partenza'] + ' → ' + d['Destinazione'] + ')' : '');

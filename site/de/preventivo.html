@@ -30,11 +30,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=202612080501">
+<link rel="stylesheet" href="../assets/style.css?v=202612080547">
 </head>
 <body>
 <header class="top">
-  <a href="index.html" class="brand"><img src="../assets/logo.jpg" alt="La Mole Transfer"><span class="brand-txt">NCC Transfer</span></a>
+  <a href="index.html" class="brand"><img src="../assets/logo-small.jpg" alt="La Mole Transfer" width="84" height="56"><span class="brand-txt">NCC Transfer</span></a>
   <div class="top-r">
     <div class="lang"><button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Sprache"><svg class="flag" viewBox="0 0 5 3"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/></svg><b>DE</b><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><ul class="lang-menu"><li><a href="../preventivo.html" hreflang="it" lang="it"><svg class="flag" viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg><span>Italiano</span><em>IT</em></a></li><li><a href="../en/preventivo.html" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 60 30"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="3"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg><span>English</span><em>EN</em></a></li><li><a href="../fr/preventivo.html" hreflang="fr" lang="fr"><svg class="flag" viewBox="0 0 3 2"><rect width="1" height="2" fill="#0055a4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ef4135"/></svg><span>Français</span><em>FR</em></a></li><li><a href="../de/preventivo.html" hreflang="de" lang="de" aria-current="true" class="cur"><svg class="flag" viewBox="0 0 5 3"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/></svg><span>Deutsch</span><em>DE</em><i class="chk">&#10003;</i></a></li><li><a href="../es/preventivo.html" hreflang="es" lang="es"><svg class="flag" viewBox="0 0 750 500"><rect width="750" height="500" fill="#c60b1e"/><rect y="125" width="750" height="250" fill="#ffc400"/></svg><span>Español</span><em>ES</em></a></li></ul></div>
     <button class="burger" aria-label="Menü öffnen" aria-expanded="false" onclick="var t=document.querySelector('.top');var o=t.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
@@ -53,28 +53,28 @@
 <section class="quote" id="preventivo">
   <div class="quote-grid">
     <form id="pf" class="quote-form" data-ret="Die Rückfahrt muss nach der Hinfahrt liegen.">
-      <div class="field"><span class="lbl">Vor- und Nachname *</span><input name="Nome e cognome" required placeholder="Max Mustermann"></div>
+      <div class="field"><span class="lbl">Vor- und Nachname *</span><input name="Nome e cognome" required pattern=".*\S.*" placeholder="Max Mustermann"></div>
       <div class="qrow two">
         <div class="field"><span class="lbl">E-Mail *</span><input type="email" name="Email" required placeholder="sie@beispiel.de"></div>
-        <div class="field"><span class="lbl">Telefon *</span><input type="tel" name="Telefono" required placeholder="+49 151 12345678"></div>
+        <div class="field"><span class="lbl">Telefon *</span><input type="tel" name="Telefono" required pattern="[0-9 +.\-]{6,20}" inputmode="tel" autocomplete="tel" placeholder="+49 151 12345678"></div>
       </div>
       <div class="qrow two">
-        <div class="field"><span class="lbl">Abholort *</span><input name="Partenza" required placeholder="Z. B. Flughafen Turin-Caselle"></div>
-        <div class="field"><span class="lbl">Ziel *</span><input name="Destinazione" required placeholder="Z. B. Hotel in Turin"></div>
+        <div class="field"><span class="lbl">Abholort *</span><input name="Partenza" required pattern=".*\S.*" placeholder="Z. B. Flughafen Turin-Caselle"></div>
+        <div class="field"><span class="lbl">Ziel *</span><input name="Destinazione" required pattern=".*\S.*" placeholder="Z. B. Hotel in Turin"></div>
       </div>
       <div class="qrow two">
         <div class="field"><span class="lbl">Datum Hinfahrt *</span><input type="date" name="Data andata" required></div>
         <div class="field"><span class="lbl">Abfahrtszeit *</span><input type="time" name="Ora partenza" required></div>
+      </div>
+      <div class="qrow two" id="ritorno" hidden>
+        <div class="field"><span class="lbl">Datum Rückfahrt *</span><input type="date" name="Data ritorno"></div>
+        <div class="field"><span class="lbl">Uhrzeit Rückfahrt *</span><input type="time" name="Ora ritorno"></div>
       </div>
       <div class="field"><span class="lbl">Fahrtart *</span>
         <div class="qrow two opts">
           <label class="opt"><input type="radio" name="Tipo di viaggio" value="Solo andata" checked><span>Nur Hinfahrt</span></label>
           <label class="opt"><input type="radio" name="Tipo di viaggio" value="Andata e ritorno"><span>Hin- und Rückfahrt</span></label>
         </div>
-      </div>
-      <div class="qrow two" id="ritorno" hidden>
-        <div class="field"><span class="lbl">Datum Rückfahrt *</span><input type="date" name="Data ritorno"></div>
-        <div class="field"><span class="lbl">Uhrzeit Rückfahrt *</span><input type="time" name="Ora ritorno"></div>
       </div>
       <div class="qrow two"><div class="field"><span class="lbl">Fahrgäste *</span><div class="stepper"><button type="button" class="st-btn" data-d="-1" aria-label="Weniger">&minus;</button><input type="number" name="Passeggeri" value="1" min="1" readonly><button type="button" class="st-btn" data-d="1" aria-label="Mehr">+</button></div></div><div class="field"><span class="lbl">Gepäckstücke *</span><div class="stepper"><button type="button" class="st-btn" data-d="-1" aria-label="Weniger">&minus;</button><input type="number" name="Bagagli" value="1" min="0" readonly><button type="button" class="st-btn" data-d="1" aria-label="Mehr">+</button></div></div></div>
       <div class="field"><span class="lbl">Flug- / Zugnummer</span><input name="Volo o treno" placeholder="Z. B. AZ1518 (optional)"></div>
@@ -137,11 +137,11 @@
   });
 })();
 </script>
-<script src="../assets/mail.js?v=202612080501"></script><script>inviaModulo(document.getElementById('pf'), 'preventivo', {"service": "service_zu9l4wh", "template": "template_e0c0dsj", "key": "rlmDw8o06_fpiPclH", "lang": "Deutsch", "sending": "Wird gesendet…", "ok": "Vielen Dank! Ihre Anfrage wurde gesendet: Wir melden uns so schnell wie möglich.", "err": "Senden fehlgeschlagen. Bitte erneut versuchen oder per WhatsApp schreiben:", "wa": "https://wa.me/393522744890"});</script>
+<script src="../assets/mail.js?v=202612080547"></script><script>inviaModulo(document.getElementById('pf'), 'preventivo', {"service": "service_zu9l4wh", "template": "template_e0c0dsj", "key": "rlmDw8o06_fpiPclH", "lang": "Deutsch", "sending": "Wird gesendet…", "ok": "Vielen Dank! Ihre Anfrage wurde gesendet: Wir melden uns so schnell wie möglich.", "err": "Senden fehlgeschlagen. Bitte erneut versuchen oder per WhatsApp schreiben:", "wa": "https://wa.me/393522744890"});</script>
 </main>
 <footer class="ft">
   <div class="ft-in">
-    <div class="ft-brand"><img src="../assets/logo.jpg" alt="La Mole Transfer"><p>La Mole Transfer · Chauffeurservice (NCC) in Turin. Privattransfers im Mercedes-Benz zu den Flughäfen, nach Turin und Mailand.</p></div>
+    <div class="ft-brand"><img src="../assets/logo-small.jpg" alt="La Mole Transfer" width="150" height="100" loading="lazy"><p>La Mole Transfer · Chauffeurservice (NCC) in Turin. Privattransfers im Mercedes-Benz zu den Flughäfen, nach Turin und Mailand.</p></div>
     <div><h4>Website</h4><ul>
       <li><a href="index.html">Startseite</a></li>
       <li><a href="index.html#chi-siamo">Über uns</a></li>
@@ -158,10 +158,10 @@
       <li><a href="mailto:info@ncclamoletransfer.com">info@ncclamoletransfer.com</a></li>
     </ul></div>
   </div>
-  <p class="ft-copy">&copy; 2026 La Mole Transfer &middot; Turin</p>
+  <p class="ft-copy"><span>&copy; 2026 La Mole Transfer &middot; Turin</span><span class="ft-made">Erstellt von <a href="https://maxelstudio.it" target="_blank" rel="noopener">MaxelStudio</a></span></p>
 </footer>
 <a class="wa-fab" href="https://wa.me/393522744890?text=Guten%20Tag%2C%20ich%20h%C3%A4tte%20gerne%20Informationen%20zu%20einem%20Transfer" aria-label="Schreiben Sie uns auf WhatsApp"><span class="wa-bubble">Chatten Sie mit uns</span><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.5 8.5 0 1 1 21 11.5z"/></svg></b></a>
 <button class="to-top" aria-label="Nach oben" onclick="window.scrollTo({top:0,behavior:'smooth'})">&uarr;</button>
-<script src="../assets/site.js?v=202612080501" defer></script>
+<script src="../assets/site.js?v=202612080547" defer></script>
 </body>
 </html>
