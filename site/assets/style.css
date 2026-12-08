@@ -336,6 +336,8 @@ body{background:#0a0a0a}
 @media (max-width:640px){.inc,.mini-steps{grid-template-columns:1fr}}
 @media (max-width:600px){.links{grid-template-columns:1fr}}
 
+.st strong.txt{font-size:clamp(19px,2vw,28px);line-height:1.3}
+.ar{display:inline-block;font-size:1.3em;line-height:1;margin:0 .15em;vertical-align:-.05em}
 /* ---- blog ---- */
 .blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
 .bcard{display:flex;flex-direction:column;background:#121212;border:1px solid #262626;border-radius:18px;overflow:hidden;transition:border-color .25s,transform .25s}
