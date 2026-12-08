@@ -336,6 +336,11 @@ body{background:#0a0a0a}
 @media (max-width:640px){.inc,.mini-steps{grid-template-columns:1fr}}
 @media (max-width:600px){.links{grid-template-columns:1fr}}
 
+.form-msg{margin:14px 0 0;padding:14px 16px;border-radius:12px;font-size:14px;line-height:1.5}
+.form-msg.ok{background:#14241a;border:1px solid #2f6b45;color:#d9f2e2}
+.form-msg.err{background:#2a1616;border:1px solid #7a3434;color:#f3dada}
+.form-msg a{color:#fff;font-weight:bold;text-decoration:underline}
+.submit:disabled{opacity:.6;cursor:wait}
 .st strong.txt{font-size:clamp(19px,2vw,28px);line-height:1.3}
 .ar{display:inline-block;font-size:1.3em;line-height:1;margin:0 .15em;vertical-align:-.05em}
 /* ---- blog ---- */

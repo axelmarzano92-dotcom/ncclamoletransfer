@@ -28,7 +28,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "@id": "https://www.ncclamoletransfer.com/#azienda", "name": "La Mole Transfer", "description": "NCC chauffeur service in Turin: private transfers in a Mercedes-Benz to the airports, Turin and Milan.", "url": "https://www.ncclamoletransfer.com/en/", "logo": "https://www.ncclamoletransfer.com/assets/logo.jpg", "image": "https://www.ncclamoletransfer.com/assets/logo.jpg", "telephone": "+393522744890", "email": "info@ncclamoletransfer.com", "address": {"@type": "PostalAddress", "addressLocality": "Torino", "addressRegion": "TO", "addressCountry": "IT"}, "areaServed": ["Torino", "Pinerolo", "Piscina", "Airasca", "Cantalupa", "Bricherasio", "Cavour", "Cumiana", "Piossasco", "Volvera", "Orbassano", "Beinasco", "Bruino", "Rivalta", "Candiolo", "Vinovo", "La Loggia", "Moncalieri", "Avigliana", "Rivoli", "Collegno", "Grugliasco", "Nichelino", "Trofarello", "Santena", "Alpignano", "Pianezza", "Sestriere"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=202612080309">
+<link rel="stylesheet" href="../assets/style.css?v=202612080353">
 </head>
 <body>
 <header class="top">
@@ -80,7 +80,7 @@
     <label class="consent"><input type="checkbox" name="Consenso" required> I have read and accept the processing of my data in order to receive a reply to my request.</label>
     <button type="submit" class="submit">Send request</button>
   </form>
-  <script>document.getElementById('cf').addEventListener('submit',function(ev){ev.preventDefault();var d=new FormData(this),l=['*Contatto dal sito - La Mole Transfer*','Lingua del cliente: English'];d.forEach(function(v,k){if(k!=='Consenso'&&v)l.push(k+': '+v);});window.open('https://wa.me/393522744890?text='+encodeURIComponent(l.join('\n')),'_blank');});</script>
+  <script src="../assets/mail.js?v=202612080353"></script><script>inviaModulo(document.getElementById('cf'), 'contatto', {"service": "service_zu9l4wh", "template": "template_e0c0dsj", "key": "rlmDw8o06_fpiPclH", "lang": "English", "sending": "Sending…", "ok": "Thank you! Your request has been sent: we'll get back to you as soon as possible.", "err": "Sending failed. Please try again or message us on WhatsApp:", "wa": "https://wa.me/393522744890"});</script>
   <div class="ct-bar">
     <div class="ct-top"><b class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></b><div><span>Quote</span><strong>Fill in the form with your trip details</strong></div></div>
     <a class="pill gold" href="preventivo.html">Request a quote &rarr;</a>
@@ -111,6 +111,6 @@
 </footer>
 <a class="wa-fab" href="https://wa.me/393522744890?text=Hello%2C%20I%27d%20like%20some%20information%20about%20a%20transfer" aria-label="Message us on WhatsApp"><span class="wa-bubble">Chat with us</span><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.5 8.5 0 1 1 21 11.5z"/></svg></b></a>
 <button class="to-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">&uarr;</button>
-<script src="../assets/site.js?v=202612080309" defer></script>
+<script src="../assets/site.js?v=202612080353" defer></script>
 </body>
 </html>
