@@ -336,6 +336,13 @@ body{background:#0a0a0a}
 @media (max-width:640px){.inc,.mini-steps{grid-template-columns:1fr}}
 @media (max-width:600px){.links{grid-template-columns:1fr}}
 
+/* nome accanto al logo: stile classico, serif con sottotitolo */
+.top .brand-txt{display:flex;flex-direction:column;gap:5px;text-transform:none;letter-spacing:0;line-height:1}
+.top .brand-txt b{font:600 25px/1 "Cormorant Garamond",Georgia,serif;color:#fff;letter-spacing:.01em}
+.top .brand-txt small{font:10.5px/1 Arial,sans-serif;color:#9a9aa0;letter-spacing:.3em;text-transform:uppercase}
+@media (max-width:374px){.top{padding-left:12px!important;padding-right:12px!important;gap:6px!important}.top .brand img{height:42px!important;width:auto}.top .brand-txt b{font-size:16.5px!important}.top .brand-txt small{font-size:7.5px!important;letter-spacing:.18em!important}.top .brand{gap:7px!important}}
+@media (max-width:520px){.top .brand-txt{gap:4px;font-size:inherit}.top .brand-txt b{font-size:20px}.top .brand-txt small{font-size:8.5px;letter-spacing:.22em}}
+
 .wa-fab b{background:#25d366;color:#fff;box-shadow:0 8px 26px rgba(37,211,102,.35),0 10px 30px rgba(0,0,0,.45)}
 .wa-fab:hover b{background:#2fe377}
 /* nessun cursore di scrittura su testi e pulsanti (anche con la "navigazione con cursore" del browser attiva);
