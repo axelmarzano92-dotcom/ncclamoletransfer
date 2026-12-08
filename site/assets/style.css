@@ -336,6 +336,14 @@ body{background:#0a0a0a}
 @media (max-width:640px){.inc,.mini-steps{grid-template-columns:1fr}}
 @media (max-width:600px){.links{grid-template-columns:1fr}}
 
+.wa-fab b{background:#25d366;color:#fff;box-shadow:0 8px 26px rgba(37,211,102,.35),0 10px 30px rgba(0,0,0,.45)}
+.wa-fab:hover b{background:#2fe377}
+/* nessun cursore di scrittura su testi e pulsanti (anche con la "navigazione con cursore" del browser attiva);
+   resta solo dove si scrive davvero */
+html,body{caret-color:transparent}
+input:not([readonly]):not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable=true]{caret-color:auto}
+.stepper input{caret-color:transparent;cursor:default;user-select:none;-webkit-user-select:none;pointer-events:none}
+
 @media (min-width:861px){.svc .svc-i:last-child:nth-child(3n+1){grid-column:1/-1}}
 .top .brand-txt{white-space:nowrap}
 @media (min-width:1241px){.top nav{flex-wrap:nowrap}}
