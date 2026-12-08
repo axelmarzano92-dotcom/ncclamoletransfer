@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=202612080547">
+<link rel="stylesheet" href="../assets/style.css?v=202612080613">
 </head>
 <body class="home">
 <header class="top">
@@ -68,7 +68,7 @@
       </div>
       <p class="bw-n">oder <a href="preventivo.html">individuelles Angebot anfordern</a></p>
     </form>
-    <script>document.getElementById('bw').addEventListener('submit',function(ev){ev.preventDefault();var a=document.getElementById('bw-c'),b=document.getElementById('bw-d'),x=a.value,y=b.value;if(!x||!y)return;if(x===y){alert("Abfahrt und Ziel m\u00fcssen verschieden sein.");return;}var p=x.split(':'),q=y.split(':');if(p[0]==='c'&&q[0]==='d'){location.href='tratte/'+p[1]+'-'+q[1]+'.html';return;}if(p[0]==='d'&&q[0]==='c'){location.href='tratte/'+q[1]+'-'+p[1]+'.html';return;}location.href='preventivo.html?da='+encodeURIComponent(a.options[a.selectedIndex].text)+'&a='+encodeURIComponent(b.options[b.selectedIndex].text);});</script>
+    <script>document.getElementById('bw').addEventListener('submit',function(ev){ev.preventDefault();var a=document.getElementById('bw-c'),b=document.getElementById('bw-d'),x=a.value,y=b.value;if(!x||!y)return;if(x===y){alert("Abfahrt und Ziel m\u00fcssen verschieden sein.");return;}var p=x.split(':'),q=y.split(':'),O=["torino", "aeroporto-torino-caselle", "aeroporto-milano-malpensa", "aeroporto-milano-linate", "milano", "aeroporto-bergamo-orio-al-serio"];var s;if(p[0]!==q[0]){s=p[0]==='c'?p[1]+'-'+q[1]:q[1]+'-'+p[1];}else if(p[0]==='c'){s=p[1]<q[1]?p[1]+'-'+q[1]:q[1]+'-'+p[1];}else{s=O.indexOf(p[1])<O.indexOf(q[1])?p[1]+'-'+q[1]:q[1]+'-'+p[1];}location.href='tratte/'+s+'.html';});</script>
   </div>
   <a class="discover" href="#chi-siamo">Mehr erfahren<span>&#8964;</span></a>
 </section>
@@ -89,7 +89,7 @@
 
 <section class="stats rv">
   <div class="stats-in">
-    <div class="st"><strong data-count="162">162</strong><span>eigene Strecken</span></div>
+    <div class="st"><strong data-count="528">528</strong><span>eigene Strecken</span></div>
     <div class="st"><strong data-count="27">27</strong><span>Orte</span></div>
     <div class="st"><strong data-count="4">4</strong><span>Flughäfen</span></div>
     <div class="st"><strong class="txt">Piemont<br>Lombardei<br>Ligurien</strong><span>Regionen erreicht</span></div>
@@ -242,6 +242,6 @@
 </footer>
 <a class="wa-fab" href="https://wa.me/393522744890?text=Guten%20Tag%2C%20ich%20h%C3%A4tte%20gerne%20Informationen%20zu%20einem%20Transfer" aria-label="Schreiben Sie uns auf WhatsApp"><span class="wa-bubble">Chatten Sie mit uns</span><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.5 8.5 0 1 1 21 11.5z"/></svg></b></a>
 <button class="to-top" aria-label="Nach oben" onclick="window.scrollTo({top:0,behavior:'smooth'})">&uarr;</button>
-<script src="../assets/site.js?v=202612080547" defer></script>
+<script src="../assets/site.js?v=202612080613" defer></script>
 </body>
 </html>
