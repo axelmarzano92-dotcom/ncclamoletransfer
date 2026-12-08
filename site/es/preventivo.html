@@ -28,7 +28,9 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "@id": "https://www.ncclamoletransfer.com/#azienda", "name": "La Mole Transfer", "description": "Servicio de coche con conductor (NCC) en Turín: traslados privados en Mercedes-Benz a los aeropuertos, Turín y Milán.", "url": "https://www.ncclamoletransfer.com/es/", "logo": "https://www.ncclamoletransfer.com/assets/logo.jpg", "image": "https://www.ncclamoletransfer.com/assets/logo.jpg", "telephone": "+393522744890", "email": "info@ncclamoletransfer.com", "address": {"@type": "PostalAddress", "addressLocality": "Torino", "addressRegion": "TO", "addressCountry": "IT"}, "areaServed": ["Torino", "Pinerolo", "Piscina", "Airasca", "Cantalupa", "Bricherasio", "Cavour", "Cumiana", "Piossasco", "Volvera", "Orbassano", "Beinasco", "Bruino", "Rivalta", "Candiolo", "Vinovo", "La Loggia", "Moncalieri", "Avigliana", "Rivoli", "Collegno", "Grugliasco", "Nichelino", "Trofarello", "Santena", "Alpignano", "Pianezza", "Sestriere"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=202612080353">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css?v=202612080449">
 </head>
 <body>
 <header class="top">
@@ -50,7 +52,7 @@
 <main>
 <section class="quote" id="preventivo">
   <div class="quote-grid">
-    <form id="pf" class="quote-form">
+    <form id="pf" class="quote-form" data-ret="La vuelta debe ser posterior a la ida.">
       <div class="field"><span class="lbl">Nombre y apellidos *</span><input name="Nome e cognome" required placeholder="Juan García"></div>
       <div class="qrow two">
         <div class="field"><span class="lbl">Correo electrónico *</span><input type="email" name="Email" required placeholder="tu@ejemplo.es"></div>
@@ -107,6 +109,17 @@
   }
   document.querySelectorAll('input[name="Tipo di viaggio"]').forEach(function (r) { r.addEventListener('change', sync); });
   sync();
+  var pf = document.getElementById('pf');
+  var da = pf.querySelector('input[name="Data andata"]'), oa = pf.querySelector('input[name="Ora partenza"]');
+  var dr = pf.querySelector('input[name="Data ritorno"]'), or_ = pf.querySelector('input[name="Ora ritorno"]');
+  var t0 = new Date(), oggi = t0.getFullYear() + '-' + ('0' + (t0.getMonth() + 1)).slice(-2) + '-' + ('0' + t0.getDate()).slice(-2);
+  da.min = oggi; dr.min = oggi;
+  function checkDate() {
+    dr.min = da.value || oggi;
+    var bad = dr.value && da.value && (dr.value < da.value || (dr.value === da.value && or_.value && oa.value && or_.value <= oa.value));
+    dr.setCustomValidity(bad ? pf.dataset.ret : '');
+  }
+  [da, oa, dr, or_].forEach(function (i) { i.addEventListener('change', checkDate); i.addEventListener('input', checkDate); });
   var qs = new URLSearchParams(location.search);
   if (qs.get('da')) document.querySelector('input[name="Partenza"]').value = qs.get('da');
   if (qs.get('a')) document.querySelector('input[name="Destinazione"]').value = qs.get('a');
@@ -119,7 +132,7 @@
   });
 })();
 </script>
-<script src="../assets/mail.js?v=202612080353"></script><script>inviaModulo(document.getElementById('pf'), 'preventivo', {"service": "service_zu9l4wh", "template": "template_e0c0dsj", "key": "rlmDw8o06_fpiPclH", "lang": "Español", "sending": "Enviando…", "ok": "¡Gracias! Tu solicitud se ha enviado: te responderemos lo antes posible.", "err": "No se pudo enviar. Inténtalo de nuevo o escríbenos por WhatsApp:", "wa": "https://wa.me/393522744890"});</script>
+<script src="../assets/mail.js?v=202612080449"></script><script>inviaModulo(document.getElementById('pf'), 'preventivo', {"service": "service_zu9l4wh", "template": "template_e0c0dsj", "key": "rlmDw8o06_fpiPclH", "lang": "Español", "sending": "Enviando…", "ok": "¡Gracias! Tu solicitud se ha enviado: te responderemos lo antes posible.", "err": "No se pudo enviar. Inténtalo de nuevo o escríbenos por WhatsApp:", "wa": "https://wa.me/393522744890"});</script>
 </main>
 <footer class="ft">
   <div class="ft-in">
@@ -144,6 +157,6 @@
 </footer>
 <a class="wa-fab" href="https://wa.me/393522744890?text=Hola%2C%20me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20un%20traslado" aria-label="Escríbenos por WhatsApp"><span class="wa-bubble">Chatea con nosotros</span><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.5 8.5 0 1 1 21 11.5z"/></svg></b></a>
 <button class="to-top" aria-label="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">&uarr;</button>
-<script src="../assets/site.js?v=202612080353" defer></script>
+<script src="../assets/site.js?v=202612080449" defer></script>
 </body>
 </html>

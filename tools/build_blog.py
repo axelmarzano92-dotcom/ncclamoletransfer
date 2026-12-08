@@ -52,6 +52,7 @@ def is_true(v):
 def text_excerpt(html_text, n=190):
     t = re.sub(r"<[^>]+>", " ", html_text)
     t = html.unescape(re.sub(r"\s+", " ", t)).strip()
+    t = re.sub(r"\s+([.,;:!?»)])", r"\1", t)
     return t if len(t) <= n else t[:n].rstrip() + "…"
 
 
@@ -144,10 +145,15 @@ def main():
                     .replace("@@LANGATTR@@", ' lang="it"' if tr["fallback"] else "")
                     .replace("@@BODY@@", tr["html"])
                     .replace("@@LD@@", ld_html))
+            if tr["fallback"]:
+                # traduzione mancante: la pagina mostra il testo italiano, quindi per Google l'originale è quella italiana
+                page = re.sub(r'<link rel="canonical" href="[^"]*">',
+                              f'<link rel="canonical" href="{dom}/blog/{p["slug"]}/">', page, count=1)
             ad = os.path.join(d, p["slug"])
             os.makedirs(ad, exist_ok=True)
             open(os.path.join(ad, "index.html"), "w", encoding="utf-8").write(page)
-            sitemap_extra.append(f"  <url>\n    <loc>{url}</loc>\n  </url>")
+            if not tr["fallback"]:
+                sitemap_extra.append(f"  <url>\n    <loc>{url}</loc>\n  </url>")
 
     sm = os.path.join(OUT, "sitemap.xml")
     if sitemap_extra and os.path.exists(sm):
