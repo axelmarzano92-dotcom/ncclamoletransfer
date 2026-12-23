@@ -1,0 +1,38 @@
+# MF-BLOG-REWRITE-START
+RewriteEngine On
+# articolo senza barra finale -> con la barra (un solo indirizzo, sempre https)
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^(it|en|fr|de|es)/blog/([a-zA-Z0-9\-]+)$ https://ncctransferturin.com/$1/blog/$2/ [R=301,L,NE]
+RewriteRule ^(it|en|fr|de|es)/blog/articolo/([a-zA-Z0-9\-]+)/?$ /blog-view.php?lang=$1&slug=$2 [L,QSA]
+RewriteRule ^(it|en|fr|de|es)/blog/([a-zA-Z0-9\-]+)/?$ /blog-view.php?lang=$1&slug=$2 [L,QSA]
+# MF-BLOG-REWRITE-END
+# MF-CANONICAL-START: un solo indirizzo per ogni pagina
+# la home del dominio porta alla home italiana
+RewriteRule ^$ https://ncctransferturin.com/it/ [R=301,L]
+
+# /percorso/index.html  ->  /percorso/
+RewriteCond %{THE_REQUEST} \s/+(([^?\s]*/)?)index\.html[\s?] [NC]
+RewriteRule ^ https://ncctransferturin.com/%1 [R=301,L,NE]
+
+# /percorso.html  ->  /percorso/   (solo se la cartella esiste davvero)
+RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+RewriteRule ^(.+)\.html$ https://ncctransferturin.com/$1/ [R=301,L,NE]
+
+# cartella senza barra finale -> con la barra, senza passare da http
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.*[^/])$ https://ncctransferturin.com/$1/ [R=301,L,NE]
+# MF-CANONICAL-END
+
+# MF-NOCACHE-START
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires 0
+  </FilesMatch>
+  <FilesMatch "^menu-fix\.js$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
+# MF-NOCACHE-END
